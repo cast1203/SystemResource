@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>NEXUS · System Monitor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700;800&family=Orbitron:wght@500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* cyberpunk palette */
+    --bg-0: #05060a;
+    --bg-1: #0a0d14;
+    --bg-2: #0f1320;
+    --bg-3: #151a2c;
+    --line: rgba(120, 140, 200, 0.08);
+    --line-strong: rgba(120, 140, 200, 0.18);
+    --text-0: #e8ecff;
+    --text-1: #a4adc9;
+    --text-2: #5a6181;
+    --text-3: #363b52;
+
+    /* neon accents */
+    --neon-cyan: #00eaff;
+    --neon-magenta: #ff2bd6;
+    --neon-green: #39ff88;
+    --neon-amber: #ffb020;
+    --neon-red: #ff3355;
+    --neon-purple: #9b5cff;
+    --neon-blue: #3d7bff;
+
+    --accent: var(--neon-cyan);
+    --accent-glow: 0 0 12px rgba(0, 234, 255, 0.6), 0 0 32px rgba(0, 234, 255, 0.25);
+  }
+
+  html, body {
+    margin: 0; padding: 0;
+    background: #000;
+    font-family: 'Rajdhani', system-ui, sans-serif;
+    color: var(--text-0);
+    overflow: hidden;
+    height: 100%;
+  }
+
+  body {
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 0%, rgba(0, 234, 255, 0.08), transparent 60%),
+      radial-gradient(ellipse 80% 60% at 100% 100%, rgba(255, 43, 214, 0.08), transparent 60%),
+      linear-gradient(180deg, #030408 0%, #000 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+
+  #root { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+  * { box-sizing: border-box; }
+
+  /* scrollbars */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(120,140,200,0.2); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: rgba(120,140,200,0.4); }
+</style>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel" src="src/sim.jsx"></script>
+<script type="text/babel" src="src/primitives.jsx"></script>
+<script type="text/babel" src="src/charts.jsx"></script>
+<script type="text/babel" src="src/panels.jsx"></script>
+<script type="text/babel" src="src/app.jsx"></script>
+</body>
+</html>
